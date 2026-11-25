@@ -1,0 +1,10 @@
+# CLAUDE.md sections
+
+Paste the sections you want into your `~/.claude/CLAUDE.md` (applies everywhere) or a project's `CLAUDE.md`. Replace everything in `<angle brackets>`.
+
+| File | What it sets up |
+|---|---|
+| [memory-vault.md](memory-vault.md) | A notes vault as long-term memory: recall before acting, capture as you go |
+| [model-selection.md](model-selection.md) | Which model and effort for planning, implementation and review |
+| [evals.md](evals.md) | How Claude should approach anything model-driven: error analysis first, pass/fail checks |
+| [guardrails.md](guardrails.md) | Turning checkable rules into hooks, and how to react when a hook blocks |

@@ -1,0 +1,2 @@
+# Paths of binary or document files (images, PDFs...) that were checked by hand
+# and may be committed. One repo-relative path per line.

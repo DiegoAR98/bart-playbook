@@ -1,0 +1,5 @@
+# drafts and local notes never go in the repo
+drafts/
+*.local.*
+__pycache__/
+.env
