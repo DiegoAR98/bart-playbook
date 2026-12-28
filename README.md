@@ -1,8 +1,13 @@
-# Claude Code Playbook
+# dreamcode
 
 How I work with Claude Code day to day: the loop I follow, the rules I give it, the
 hooks that enforce those rules, and the lessons I learned when things broke. Take
 what is useful and adapt it.
+
+The name comes from **dreaming**, the scheduled job at the center of it. Claude works
+with me during the day; then a headless run reads the day's commits and folds what
+it learned into a notes vault, the way sleep consolidates memory. The next session
+starts from what the vault knows, not from a blank context.
 
 > Status: being consolidated. The repo is private until the first version is ready.
 
@@ -21,7 +26,7 @@ at real outputs first, then write binary pass/fail checks.
 | Folder | What it holds |
 |---|---|
 | [`docs/`](docs/) | The workflow, written up: [workflow](docs/workflow.md), [memory vault](docs/memory-vault.md), [dreaming](docs/dreaming.md), [evals](docs/evals.md), [guardrails](docs/guardrails.md), [building a game](docs/game-dev.md) |
-| [`docs/lessons/`](docs/lessons/) | Short write-ups of real failures and what fixed them |
+| [`docs/lessons/`](docs/lessons/) | Ten short write-ups of real failures and what fixed them |
 | [`claude-md/`](claude-md/) | CLAUDE.md sections you can paste into your own and adapt |
 | `scripts/` | Repo tooling (the publish check below) |
 
