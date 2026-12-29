@@ -102,7 +102,9 @@ Each repo has a baseline: the last commit the run counts as consolidated. They a
 
 This matters because a run can run out of time. The first run faced a backlog of about 1,000 commits and needed several runs to clear it. Repos with the fewest new commits go first, so small ones are not stuck behind a big one.
 
-"Done" is the model's own claim, and no script checks it. With very large backlogs it has marked a repo done after reading only commit subjects, not diffs. The report said so, and it is exactly what human labeling has to catch.
+A big backlog is also cut into batches. Each run gathers at most 40 commits per repo, the oldest first, and the bundle records how many are left for later runs. The model reads the diff of each one instead of skimming subjects.
+
+"Done" is the model's claim, so the finish script checks it. A repo only counts as done if the run's page edits, outside the run-report folder, cite at least one of that repo's commit hashes from the bundle. Otherwise the claim is rejected with a warning and the baseline stays put. That catches a repo marked done with no page touched. It does not prove the page is right: with very large backlogs the model once marked a repo done after reading only commit subjects. That is still for human labeling to catch.
 
 ## Scheduling and limits
 
@@ -134,7 +136,7 @@ All of these happened.
 | A folder name with a space broke the changed-file list, and a deep path exceeded the Windows length limit. | Read relative paths and enable `core.longpaths`. |
 | A live write landed just before the push, and the push lost the race. | The commit is kept. Run `finish --push` again. |
 | The interactive login expires after a while. | Use a long-lived token for unattended runs. |
-| The model step hit a usage limit and did nothing. The run still ended `OK`. | Not fixed yet. `OK` means the wrapper finished, not that the model ran. |
+| The model step hit a usage limit and did nothing. The run still ended `OK`. | The wrapper now keeps the model step's exit code. If it is not 0, the run ends `FAIL` and nothing is pushed. Any edits are committed in the worktree for me to review. |
 | One page grew from 242 KB to 283 KB in a month while warnings flagged it. | Warnings get ignored. If a limit matters, make it block or give it its own task. |
 
 ## What it does not do yet

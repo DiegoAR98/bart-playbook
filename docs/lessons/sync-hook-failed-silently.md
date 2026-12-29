@@ -18,17 +18,27 @@ The hook did the careful thing: it aborted the rebase, kept the local commit and
 
 I merged once and resolved the two conflicting files by hand.
 
-The rest is what I should add, and have not confirmed as done:
-
-- Make the failure loud. In a `PostToolUse` hook, exit code 2 sends stderr back to Claude, so the session sees it.
-- Check ahead and behind counts on a regular basis, for example at session start.
+Then I made the failure loud. On a failed rebase or push, the hook now prints JSON to stdout and exits 0. `systemMessage` shows a warning in the session, and `additionalContext` passes the last lines of git output to Claude with "Tell the user."
 
 ```bash
-if ! git pull -q --rebase origin main; then
+if ! git pull -q --rebase origin main >"$log" 2>&1; then
   git rebase --abort
-  echo "Notes sync FAILED. Commits are local only. Tell the user." >&2
-  exit 2
+  python3 -c '
+import json, sys
+msg = "Notes sync FAILED. Commits are local only, not on the remote."
+print(json.dumps({"systemMessage": msg, "hookSpecificOutput": {
+    "hookEventName": "PostToolUse",
+    "additionalContext": msg + " Tell the user. Git output:\n" + sys.argv[1]}}))
+' "$(tail -n 8 "$log")"
+  exit 0
 fi
+```
+
+I tested it on a scratch repo with a forced conflict: the warning appeared, and the success path stayed quiet.
+
+It also helps to check ahead and behind counts now and then, for example at session start:
+
+```bash
 git rev-list --left-right --count origin/main...HEAD   # behind, ahead
 ```
 
