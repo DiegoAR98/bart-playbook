@@ -1,10 +1,10 @@
-# dreamcode
+# Bart Playbook
 
 How I work with Claude Code day to day: the loop I follow, the rules I give it, the
 hooks that enforce those rules, and the lessons I learned when things broke. Take
 what is useful and adapt it.
 
-The name comes from **dreaming**, the scheduled job at the center of it. Claude works
+At the center is **dreaming**, a scheduled job. Claude works
 with me during the day; then a headless run reads the day's commits and folds what
 it learned into a notes vault, the way sleep consolidates memory. The next session
 starts from what the vault knows, not from a blank context.
