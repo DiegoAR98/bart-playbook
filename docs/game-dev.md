@@ -2,7 +2,7 @@
 
 How I run a long game project (a first-person survival game in Unity) where Claude Code does the implementation and I own the direction, the money and the playtest. The same setup has carried the project through six milestones. Most of it applies to any engine.
 
-The paste-ready version of these rules is in [`claude-md/game-project.md`](../claude-md/game-project.md).
+The paste-ready version of these rules is in [`claude-md/game-project.md`](../claude-md/game-project.md). Hand and weapon animations have their own page: [game-animation.md](game-animation.md).
 
 ## The idea
 

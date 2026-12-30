@@ -25,7 +25,7 @@ at real outputs first, then write binary pass/fail checks.
 
 | Folder | What it holds |
 |---|---|
-| [`docs/`](docs/) | The workflow, written up: [workflow](docs/workflow.md), [memory vault](docs/memory-vault.md), [dreaming](docs/dreaming.md), [evals](docs/evals.md), [guardrails](docs/guardrails.md), [building a game](docs/game-dev.md) |
+| [`docs/`](docs/) | The workflow, written up: [workflow](docs/workflow.md), [memory vault](docs/memory-vault.md), [dreaming](docs/dreaming.md), [evals](docs/evals.md), [guardrails](docs/guardrails.md), [building a game](docs/game-dev.md), [first-person animations](docs/game-animation.md) |
 | [`docs/lessons/`](docs/lessons/) | Ten short write-ups of real failures and what fixed them |
 | [`claude-md/`](claude-md/) | CLAUDE.md sections you can paste into your own and adapt |
 | `scripts/` | Repo tooling (the publish check below) |
