@@ -6,7 +6,7 @@ A scanner looks for new commits in all my repos. Some top-level folders are not 
 
 ## How it showed up
 
-Whole groups never appeared in my notes. One of the skipped repos had about 970 commits in 45 days.
+Whole groups never appeared in my notes. One of the skipped repos was among the busiest.
 
 ## Root cause
 

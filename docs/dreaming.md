@@ -2,7 +2,7 @@
 
 > Status: the scripts are not published yet. They will be once the job has a few weeks of runs labeled Pass/Fail.
 
-Once a day, a headless Claude Code run reads the new commits in my repos and updates the matching pages in my notes vault. Scripts decide what it reads and whether its edits are kept. The model only does the writing in the middle. This repo is named after this job.
+Once a day, a headless Claude Code run reads the new commits in my repos and updates the matching pages in my notes vault. Scripts decide what it reads and whether its edits are kept. The model only does the writing in the middle.
 
 ## Why
 
@@ -101,7 +101,7 @@ Each repo has a baseline: the last commit the run counts as consolidated. They a
 - Only listed repos move their baseline, to the tip of the range that was gathered. The rest are retried next run.
 - The state file is part of the same commit as the pages. If the push fails, no baseline moves.
 
-This matters because a run can run out of time. The first run faced a backlog of about 1,000 commits and needed several runs to clear it. Repos with the fewest new commits go first, so small ones are not stuck behind a big one.
+This matters because a run can run out of time. The first backlog was large and took several runs to clear. Repos with the fewest new commits go first, so small ones are not stuck behind a big one.
 
 A big backlog is also cut into batches. Each run gathers at most 40 commits per repo, the oldest first, and the bundle records how many are left for later runs. The model reads the diff of each one instead of skimming subjects.
 
