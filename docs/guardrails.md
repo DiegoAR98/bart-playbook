@@ -76,7 +76,7 @@ Know what a pattern does not cover. A `Bash(...)` rule matches the start of a co
 
 ## A secret scan before anything leaves
 
-This repo will be public, so [`scripts/publish-check.py`](../scripts/publish-check.py) runs as git hooks on commit, commit message and push. Git does not install hooks on clone, so run `bash scripts/install-hooks.sh` once per clone. The check:
+This repo is public, so [`scripts/publish-check.py`](../scripts/publish-check.py) runs as git hooks on commit, commit message and push. Git does not install hooks on clone, so run `bash scripts/install-hooks.sh` once per clone. The check:
 
 - scans file contents, file names and commit messages for common secret patterns and a list of banned terms
 - requires GitHub noreply commit emails

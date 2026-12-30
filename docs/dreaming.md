@@ -53,6 +53,7 @@ How the gather script finds repos:
 - It reads the integration branch (`main`, `master` or `develop`), whatever branch happens to be checked out.
 - A folder without `.git` is treated as a group of repos and scanned one level down, keyed like `Group/service-api`.
 - Linked worktrees are skipped, and so is a second clone of the same origin URL.
+- A `.git` folder that git does not recognise as a repo (an empty one, say) is skipped, and so is anything on a short exclude list.
 - A repo with no baseline yet starts about 45 days back.
 - If `git fetch` fails, it uses the cached refs and marks the repo stale.
 
@@ -78,7 +79,7 @@ Deny rules are guard rails, not a sandbox. The gates behind them are what I rely
 | Protected paths | Blocks | A credentials note, scratch files, `CLAUDE.md`, and the vault's `agent/` folder apart from the state file and run reports |
 | Regression questions | Blocks | A known fact that disappeared from the vault |
 | Broken `[[wikilinks]]` | Warns | A link to a page that does not exist |
-| Lint | Warns | Duplicate page titles, pages over 60 KB, feature pages without frontmatter |
+| Lint | Warns | Duplicate page titles, pages over 120 KB, feature pages without frontmatter |
 
 **Regression questions** are a small eval written as code. A file in the vault holds 20 questions with 31 literal strings. Every string must still appear somewhere in the vault after the run. An invented example:
 

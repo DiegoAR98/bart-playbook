@@ -9,8 +9,6 @@ with me during the day; then a headless run reads the day's commits and folds wh
 it learned into a notes vault, the way sleep consolidates memory. The next session
 starts from what the vault knows, not from a blank context.
 
-> Status: being consolidated. The repo is private until the first version is ready.
-
 ## The loop in one paragraph
 
 Every task starts by recalling what I already know from a notes vault that serves as
